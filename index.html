@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>douyin-video-replication — 带货视频复刻 Skill</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== Slush Sticker-Book System ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+::selection{background:#4da2ff;color:#fff}
+
+body{
+  font-family:'Inter','Satoshi','General Sans',-apple-system,sans-serif;
+  background:#fff;
+  color:#000;
+  line-height:1;
+  -webkit-font-smoothing:antialiased
+}
+
+/* ---- Colors ---- */
+:root{
+  --carbon:#000;
+  --paper:#fff;
+  --sky:#dceeff;
+  --concrete:#ccc;
+  --mist:#e9e9e9;
+  --blue:#4da2ff;
+  --mint:#55db9c;
+  --lavender:#e9ccff;
+  --ember:#fb4903;
+  --sunburst:#ffd731;
+  --violet:#5c4ade
+}
+
+/* ---- Typography ---- */
+.display{
+  font-weight:900;
+  font-size:clamp(48px,12vw,120px);
+  line-height:.78;
+  letter-spacing:-.03em;
+  color:var(--carbon)
+}
+@media(min-width:900px){.display{font-size:clamp(70px,10vw,160px)}}
+
+.heading{
+  font-weight:800;
+  font-size:clamp(28px,4vw,48px);
+  line-height:1;
+  letter-spacing:-.02em
+}
+
+.subheading{
+  font-weight:700;
+  font-size:clamp(18px,2.5vw,30px);
+  line-height:1.2;
+  letter-spacing:-.01em
+}
+
+.body-lg{
+  font-weight:500;
+  font-size:15px;
+  line-height:1.39;
+  letter-spacing:-.01em
+}
+
+.body{
+  font-weight:500;
+  font-size:14px;
+  line-height:1.5;
+  letter-spacing:-.01em
+}
+
+.caption{
+  font-weight:500;
+  font-size:12px;
+  line-height:1.56;
+  letter-spacing:-.01em
+}
+
+/* ---- Buttons ---- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:13px;letter-spacing:.032em;
+  border-radius:1600px;padding:10px 12px;
+  border:1px solid var(--carbon);
+  cursor:default;text-decoration:none;white-space:nowrap
+}
+.btn-fill{background:var(--carbon);color:var(--paper)}
+.btn-ghost{background:var(--paper);color:var(--carbon)}
+
+/* ---- Nav Tags ---- */
+.tag{
+  display:inline-flex;align-items:center;
+  font-weight:700;font-size:12px;letter-spacing:.032em;text-transform:uppercase;
+  border-radius:1600px;padding:5px 12px;
+  border:1px solid var(--carbon);
+  background:var(--paper);
+  color:var(--carbon)
+}
+
+.tag-blue{background:var(--blue);color:var(--paper);border-color:var(--carbon)}
+.tag-mint{background:var(--mint);border-color:var(--carbon)}
+.tag-lavender{background:var(--lavender);border-color:var(--carbon)}
+.tag-ember{background:var(--ember);color:var(--paper);border-color:var(--carbon)}
+.tag-violet{background:var(--violet);color:var(--paper);border-color:var(--carbon)}
+.tag-sunburst{background:var(--sunburst);border-color:var(--carbon)}
+
+/* ---- Cards ---- */
+.card{
+  border-radius:30px;padding:28px;
+  border:1px solid var(--carbon);
+  background:var(--paper)
+}
+
+/* ---- Section Backgrounds ---- */
+.section-sky{background:var(--sky)}
+.section-white{background:var(--paper)}
+.section-concrete{background:var(--concrete)}
+.section-mist{background:var(--mist)}
+
+/* ---- Layout ---- */
+.container{max-width:1100px;margin:0 auto;padding:48px 24px}
+.section{padding:0}
+
+/* ---- Marquee ---- */
+.marquee{
+  background:var(--carbon);color:var(--paper);
+  font-weight:700;font-size:12px;letter-spacing:.032em;text-transform:uppercase;
+  text-align:center;padding:10px 16px;
+  overflow:hidden;white-space:nowrap
+}
+.marquee span{display:inline-block;animation:scroll 20s linear infinite}
+@keyframes scroll{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+
+/* ---- Nav ---- */
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 24px;
+  max-width:1100px;margin:0 auto;
+  gap:8px;flex-wrap:wrap
+}
+.nav-logo{
+  width:36px;height:36px;border-radius:1600px;
+  border:1px solid var(--carbon);background:var(--paper);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:16px;flex-shrink:0
+}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.nav-links .btn{padding:6px 12px;font-size:11px}
+.nav-cta{flex-shrink:0}
+
+/* ---- Hero ---- */
+.hero{
+  position:relative;overflow:hidden;padding:40px 24px 60px
+}
+.hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.hero .display{margin-bottom:12px;max-width:900px}
+.hero .body-lg{max-width:600px;margin:16px 0 32px}
+.hero-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.hero-ribbon{
+  position:absolute;right:-10%;top:-20%;width:50%;height:120%;
+  background:var(--blue);border-radius:50% 0 0 50%;
+  opacity:.5;filter:blur(60px);
+  pointer-events:none
+}
+
+/* ---- Pipeline Grid ---- */
+.pipeline-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:32px}
+.pipeline-grid .card{padding:32px}
+.pipeline-grid .card .caption{color:var(--violet);font-weight:700;margin-bottom:8px}
+.pipeline-grid .card .subheading{margin-bottom:8px}
+.pipeline-grid .card .body{color:#444;margin-bottom:20px}
+.pipeline-grid .card .tags{display:flex;gap:6px;flex-wrap:wrap}
+.pipeline-grid .card .tags .tag{font-size:10px;padding:4px 10px}
+
+/* ---- 3D Ribbon Banner ---- */
+.ribbon-banner{
+  position:relative;overflow:hidden;
+  background:var(--blue);padding:40px 24px;
+  border-top:1px solid var(--carbon);
+  border-bottom:1px solid var(--carbon)
+}
+.ribbon-banner::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 100% at 30% 50%,rgba(255,255,255,.25) 0%,transparent 70%);
+  pointer-events:none
+}
+.ribbon-banner .container{position:relative;z-index:1;padding:0}
+.ribbon-banner .heading{color:var(--paper);-webkit-text-stroke:1px var(--carbon)}
+.ribbon-banner .body{color:rgba(255,255,255,.85);margin-top:12px;max-width:600px}
+
+/* ---- Flow Steps ---- */
+.flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:40px}
+.flow-step{
+  padding:8px 16px;border-radius:1600px;
+  border:1px solid var(--carbon);background:var(--paper);
+  font-weight:700;font-size:12px;white-space:nowrap
+}
+.flow-step.blue{background:var(--blue);color:var(--paper)}
+.flow-arrow{font-size:18px;color:var(--carbon);opacity:.4}
+
+/* ---- Enhanced Mode ---- */
+.enhanced-box{
+  border:1px solid var(--carbon);border-radius:40px;padding:40px;
+  background:var(--paper);margin-top:40px
+}
+.enhanced-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+@media(max-width:640px){.enhanced-grid{grid-template-columns:1fr}}
+.enhanced-card{
+  border:1px solid var(--carbon);border-radius:30px;padding:24px;
+  background:var(--sky)
+}
+.enhanced-card .subheading{margin-bottom:8px}
+.enhanced-card .body{color:#444;margin-bottom:16px}
+.enhanced-card ul{list-style:none}
+.enhanced-card ul li{
+  font-weight:500;font-size:13px;line-height:1.5;color:#222;
+  padding:3px 0 3px 14px;position:relative
+}
+.enhanced-card ul li::before{
+  content:'→';position:absolute;left:0;color:var(--carbon);opacity:.4
+}
+
+/* ---- Sticker Decorations ---- */
+.sticker{
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:16px;padding:4px 10px;
+  border:1px solid var(--carbon);
+  font-weight:700;font-size:11px;text-transform:uppercase;
+  transform:rotate(var(--r,0deg));
+  position:absolute;
+  pointer-events:none
+}
+
+/* ---- Table ---- */
+.mode-table{width:100%;border-collapse:separate;border-spacing:0;margin-top:32px;font-size:13px}
+.mode-table th{
+  text-align:left;padding:14px 16px;
+  border-bottom:1px solid var(--carbon);
+  font-weight:700;font-size:11px;letter-spacing:.032em;text-transform:uppercase;
+  color:var(--carbon);
+  background:var(--mist)
+}
+.mode-table td{
+  padding:14px 16px;border-bottom:1px solid var(--carbon);
+  font-weight:500;line-height:1.4;
+  background:var(--paper)
+}
+.mode-table tr:last-child td{border-bottom:1px solid var(--carbon)}
+.mode-table .highlight{color:var(--violet);font-weight:700}
+
+/* ---- Quality Grid ---- */
+.quality-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.quality-item{
+  padding:8px 18px;border-radius:1600px;
+  border:1px solid var(--carbon);
+  font-weight:700;font-size:12px;line-height:1;
+  background:var(--lavender)
+}
+.quality-item:nth-child(2n){background:var(--mint)}
+.quality-item:nth-child(3n){background:var(--sky)}
+.quality-item:nth-child(5n){background:var(--sunburst)}
+
+/* ---- Commands ---- */
+.cmd-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+@media(max-width:640px){.cmd-grid{grid-template-columns:1fr}}
+.cmd-block{
+  padding:20px;border-radius:20px;
+  border:1px solid var(--carbon);background:var(--mist);
+  font-family:'SF Mono','Fira Code','Courier New',monospace;
+  font-size:12px;line-height:1.8;
+  color:var(--carbon)
+}
+.cmd-block .prompt{color:var(--violet);font-weight:700}
+.cmd-block .comment{color:#888}
+
+/* ---- Footer ---- */
+.footer{
+  text-align:center;padding:32px 24px;
+  background:var(--carbon);color:var(--paper);
+  font-weight:500;font-size:12px;line-height:1.5
+}
+.footer a{color:var(--blue);text-decoration:none}
+.footer a:hover{text-decoration:underline}
+
+/* ---- Split Layout ---- */
+.split-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:800px){.split-grid{grid-template-columns:1fr}}
+
+/* ---- Section Divider ---- */
+.section-divider{width:100%;height:1px;background:var(--carbon);opacity:.2}
+
+/* ---- Misc ---- */
+.mt-4{margin-top:4px}.mt-8{margin-top:8px}.mt-12{margin-top:12px}.mt-24{margin-top:24px}.mt-32{margin-top:32px}.mt-40{margin-top:40px}
+.mb-8{margin-bottom:8px}.mb-12{margin-bottom:12px}.mb-24{margin-bottom:24px}
+.flex{display:flex;gap:8px;flex-wrap:wrap}.gap-4{gap:4px}.items-center{align-items:center}
+</style>
+</head>
+<body>
+
+<!-- ===== Marquee ===== -->
+<div class="marquee"><span>⚡ douyin-video-replication · Codex Skill v2.0 · 基于 Seedance 2.0 · 三条链路 + 增强模式 ⚡</span></div>
+
+<!-- ===== Nav ===== -->
+<nav class="nav">
+  <div class="nav-logo">S</div>
+  <div class="nav-links">
+    <span class="btn btn-ghost">复刻链路</span>
+    <span class="btn btn-ghost">九宫格</span>
+    <span class="btn btn-ghost">直投</span>
+    <span class="btn btn-ghost">增强模式</span>
+  </div>
+  <div class="nav-cta"><span class="btn btn-fill">Launch Skill</span></div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<section class="hero section-sky">
+  <div class="hero-ribbon"></div>
+  <div class="hero-inner">
+    <div class="hero-tags">
+      <span class="tag tag-blue">Codex Skill</span>
+      <span class="tag tag-sunburst">v2.0</span>
+      <span class="tag tag-mint">Seedance 2.0</span>
+    </div>
+    <h1 class="display">douyin-video-replication</h1>
+    <p class="body-lg">上传对标视频，AI 逆向拆解镜头/文案/节奏，替换你的产品，一键出片。基于 Codex 的电商带货视频复刻 Skill。</p>
+    <div class="flex items-center" style="gap:8px">
+      <span class="btn btn-fill">$ douyin-video-replication</span>
+      <span class="btn btn-ghost">走增强模式 →</span>
+    </div>
+  </div>
+  <!-- Floating stickers -->
+  <span class="sticker" style="top:15%;right:8%;r:-8deg;background:var(--sunburst)">HOT</span>
+  <span class="sticker" style="bottom:20%;left:5%;r:5deg;background:var(--mint)">AI</span>
+</section>
+
+<!-- ===== Three Pipelines ===== -->
+<section class="section-white" style="padding:0">
+  <div class="container">
+    <h2 class="heading">三条链路，覆盖全场景</h2>
+    <p class="body" style="color:#444;margin-top:8px">无论你有对标视频、有产品信息、还是已有分镜素材，都能走通。</p>
+
+    <div class="pipeline-grid">
+      <div class="card">
+        <div class="caption">链路 01 · 核心</div>
+        <h3 class="subheading">复刻链路</h3>
+        <p class="body">上传对标视频 + 产品图 → AI 拆解镜头/动作/文案/节奏 → 替换为你的产品 → 生成 Seedance 2.0 视频</p>
+        <div class="tags"><span class="tag tag-blue">对标复刻</span><span class="tag">核心</span></div>
+      </div>
+      <div class="card">
+        <div class="caption">链路 02</div>
+        <h3 class="subheading">强 Hook 九宫格</h3>
+        <p class="body">输入商品信息/卖点 → 前 3 格强 Hook 分镜脚本 → 生成 9 帧分镜图 → 出片。无需对标视频。</p>
+        <div class="tags"><span class="tag tag-mint">0 基准</span><span class="tag tag-lavender">九宫格</span></div>
+      </div>
+      <div class="card">
+        <div class="caption">链路 03</div>
+        <h3 class="subheading">九宫格直投</h3>
+        <p class="body">已有 9 帧分镜图 + 提示词 → 跳过脚本和生图 → 直接整理 Seedance 提示词出片。</p>
+        <div class="tags"><span class="tag tag-ember">快速出片</span><span class="tag tag-violet">直投</span></div>
+      </div>
+    </div>
+
+    <!-- Flow -->
+    <div class="flow">
+      <span class="flow-step">上传对标视频</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step blue">AI 拆解</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">框架分析</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">文案改写</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">分镜图</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step blue">产品保真 QC</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">Seedance 出片</span>
+    </div>
+    <p class="caption" style="text-align:center;color:#888;margin-top:12px">标准复刻链路流程</p>
+  </div>
+</section>
+
+<!-- ===== Enhanced Mode Ribbon ===== -->
+<section class="ribbon-banner">
+  <div class="container">
+    <h2 class="heading">✨ 增强模式 · Enhanced</h2>
+    <p class="body">一句话开启：<code style="background:rgba(0,0,0,.3);padding:4px 12px;border-radius:1600px;color:#fff;display:inline-block;margin-top:8px">$douyin-video-replication 走增强模式</code></p>
+  </div>
+</section>
+
+<!-- ===== Enhanced Mode Detail ===== -->
+<section class="section-white" style="padding:0">
+  <div class="container">
+    <div class="enhanced-box">
+      <div class="split-grid">
+        <div class="enhanced-card">
+          <p class="caption" style="color:var(--violet);font-weight:700;margin-bottom:4px">反推小郑</p>
+          <h3 class="subheading">📋 深度拆解</h3>
+          <p class="body">替代标准链路 Step 2 的视频拆解，输出 40+ 字段结构化 Shot 表。</p>
+          <ul>
+            <li>40+ 字段结构化 Shot 表</li>
+            <li>时长锁定（逐秒覆盖，不漏帧）</li>
+            <li>逐句脚本证据表 + 翻译</li>
+            <li>情绪递进曲线分析</li>
+            <li>合规约束 + 反向约束</li>
+            <li>自检清单逐条验证</li>
+          </ul>
+        </div>
+        <div class="enhanced-card">
+          <p class="caption" style="color:var(--violet);font-weight:700;margin-bottom:4px">导演小郑</p>
+          <h3 class="subheading">🎬 分镜口述稿</h3>
+          <p class="body">替代标准链路 Step 7 的分镜提示词生成，导演口述体 + 音画同步。</p>
+          <ul>
+            <li>逐 Shot 导演口述稿（6-10 句/镜）</li>
+            <li>音画同步锁定（lip-sync）</li>
+            <li>人物 GLOBAL LOCK CARD</li>
+            <li>英文提示词 + 中文逐句核对</li>
+            <li>自检清单逐条验证</li>
+          </ul>
+        </div>
+      </div>
+
+      <table class="mode-table">
+        <tr><th>步骤</th><th>标准模式</th><th></th><th>增强模式</th></tr>
+        <tr><td>视频拆解</td><td>自由格式文本</td><td style="text-align:center;font-weight:700">→</td><td>40+ 字段表格，时长锁定</td></tr>
+        <tr><td>分镜提示词</td><td>普通提示词</td><td style="text-align:center;font-weight:700">→</td><td>导演口述稿 + 音画同步 + 核对</td></tr>
+        <tr><td>产品保真 QC</td><td colspan="3" class="highlight">两者一致 · P0 关口不变</td></tr>
+        <tr><td>Seedance 出片</td><td colspan="3" class="highlight">两者一致 · API 流程不变</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Quality Ribbon ===== -->
+<section class="ribbon-banner" style="background:var(--violet)">
+  <div class="container">
+    <h2 class="heading">质量门禁</h2>
+    <p class="body">每一帧都经过严格质检，产品和人物不走样。</p>
+  </div>
+</section>
+
+<!-- ===== Quality Items ===== -->
+<section class="section-concrete" style="padding:0">
+  <div class="container">
+    <div class="quality-grid">
+      <span class="quality-item">🎯 P0 产品保真</span>
+      <span class="quality-item">🏷️ 标识物理逻辑</span>
+      <span class="quality-item">🌍 真实物理世界</span>
+      <span class="quality-item">🔄 人物一致性</span>
+      <span class="quality-item">🎬 镜头一对应</span>
+      <span class="quality-item">🔇 字幕禁令</span>
+      <span class="quality-item">🧪 有限重试</span>
+      <span class="quality-item">📏 时长对齐</span>
+      <span class="quality-item">⚡ 动作简化</span>
+      <span class="quality-item">🔒 人物锁定</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Commands ===== -->
+<section class="section-white" style="padding:0">
+  <div class="container">
+    <h2 class="heading">在 Codex 中使用</h2>
+    <p class="body" style="color:#444;margin-top:8px">三条链路 + 增强模式，一句话切换。</p>
+
+    <div class="cmd-grid">
+      <div class="cmd-block">
+        <span class="comment"># 标准复刻</span><br>
+        <span class="prompt">$</span>douyin-video-replication<br>
+        走复刻链路。我会传一个对标视频和产品图。
+      </div>
+      <div class="cmd-block">
+        <span class="comment"># 增强复刻</span><br>
+        <span class="prompt">$</span>douyin-video-replication 走增强模式<br>
+        走复刻链路。我会上传对标视频、产品图和人物参考图。
+      </div>
+      <div class="cmd-block">
+        <span class="comment"># 九宫格生成</span><br>
+        <span class="prompt">$</span>douyin-video-replication<br>
+        走强 Hook 九宫格生成出片链路。我卖的是这款包…
+      </div>
+      <div class="cmd-block">
+        <span class="comment"># 直投</span><br>
+        <span class="prompt">$</span>douyin-video-replication<br>
+        走九宫格成片直投链路。我上传9帧分镜图+9段提示词。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <p>基于 superVideoGenarateFactory 改造 · 融合反推/导演增强模式</p>
+  <p style="margin-top:4px">Powered by Seedance 2.0 · Codex 原生 Skill</p>
+</footer>
+
+</body>
+</html>
